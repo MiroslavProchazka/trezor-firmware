@@ -35,6 +35,7 @@ from ...definitions import (
     make_payload,
     sign_payload,
 )
+from ...input_flows import InputFlowConfirmAllWarnings
 from .test_definitions import (
     DEFAULT_ERC20_PARAMS,
     ERC20_FAKE_ADDRESS,
@@ -65,8 +66,15 @@ def _fails_token(session: Session, token: bytes, match: str) -> None:
         )
 
 
-def _fails_display_format(session: Session, display_format: bytes, match: str) -> None:
-    with pytest.raises(TrezorFailure, match=match):
+# An invalid display format is treated as a missing one: the transaction is
+# blind signed instead of rejected. The `match` argument is therefore unused.
+
+
+def _blind_signs_display_format(
+    session: Session, display_format: bytes, match: str
+) -> None:
+    with session.test_ctx as client:
+        client.set_input_flow(InputFlowConfirmAllWarnings(session).get())
         ethereum.sign_tx(
             session,
             **get_clear_signing_sign_tx_params(),
@@ -76,7 +84,7 @@ def _fails_display_format(session: Session, display_format: bytes, match: str) -
         )
 
 
-def _fails_display_format_via_request(
+def _blind_signs_display_format_via_request(
     session: Session, display_format: bytes, match: str
 ) -> None:
     # A spying `Source` serving the invalid display format under test. The explicit
@@ -89,14 +97,16 @@ def _fails_display_format_via_request(
         get_eth_display_format=Mock(return_value=display_format),
     )
 
-    with pytest.raises(TrezorFailure, match=match):
+    with session.test_ctx as client:
+        client.set_input_flow(InputFlowConfirmAllWarnings(session).get())
         ethereum.sign_tx(
             session,
             **get_clear_signing_sign_tx_params(supports_definition_request=True),
             definition_source=source,
         )
 
-    # Firmware requests the display format once then fails validation. No token requests follow.
+    # Firmware requests the display format once, then falls back to blind signing.
+    # No token requests follow.
     source.get_eth_display_format.assert_called_once()
     source.get_eth_token.assert_not_called()
 
@@ -141,8 +151,10 @@ def _cases(session: Session) -> list[tuple]:
         (_make_token_payload, _fails_token),
     ]
     if session.model in models.CORE_MODELS:
-        cases.append((_make_display_format_payload, _fails_display_format))
-        cases.append((_make_display_format_payload, _fails_display_format_via_request))
+        cases.append((_make_display_format_payload, _blind_signs_display_format))
+        cases.append(
+            (_make_display_format_payload, _blind_signs_display_format_via_request)
+        )
     return cases
 
 
@@ -245,22 +257,22 @@ def test_bad_type(session: Session) -> None:
             (
                 DefinitionType.ETHEREUM_TOKEN,
                 make_eth_token(),
-                _fails_display_format,
+                _blind_signs_display_format,
             ),
             (
                 DefinitionType.ETHEREUM_NETWORK,
                 make_eth_network(),
-                _fails_display_format,
+                _blind_signs_display_format,
             ),
             (
                 DefinitionType.ETHEREUM_TOKEN,
                 make_eth_token(),
-                _fails_display_format_via_request,
+                _blind_signs_display_format_via_request,
             ),
             (
                 DefinitionType.ETHEREUM_NETWORK,
                 make_eth_network(),
-                _fails_display_format_via_request,
+                _blind_signs_display_format_via_request,
             ),
         ]
     for data_type, message, check in cases:
@@ -303,22 +315,22 @@ def test_protobuf_mismatch(session: Session) -> None:
             (
                 DefinitionType.ETHEREUM_DISPLAY_FORMAT,
                 make_eth_token(),
-                _fails_display_format,
+                _blind_signs_display_format,
             ),
             (
                 DefinitionType.ETHEREUM_DISPLAY_FORMAT,
                 make_eth_network(),
-                _fails_display_format,
+                _blind_signs_display_format,
             ),
             (
                 DefinitionType.ETHEREUM_DISPLAY_FORMAT,
                 make_eth_token(),
-                _fails_display_format_via_request,
+                _blind_signs_display_format_via_request,
             ),
             (
                 DefinitionType.ETHEREUM_DISPLAY_FORMAT,
                 make_eth_network(),
-                _fails_display_format_via_request,
+                _blind_signs_display_format_via_request,
             ),
         ]
     for data_type, message, check in cases:
