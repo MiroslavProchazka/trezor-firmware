@@ -1330,5 +1330,7 @@
   "1328": "bitcoin__title_register_policy",
   "1329": "bitcoin__descriptor",
   "1330": "bitcoin__view_descriptor",
-  "1331": "bitcoin__policy"
+  "1331": "bitcoin__policy",
+  "1332": "bitcoin__check_every_key",
+  "1333": "bitcoin__compare_cosigner_keys"
 }

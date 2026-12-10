@@ -188,7 +188,9 @@
       "Delizia": "",
       "Eckhart": ""
     },
+    "bitcoin__check_every_key": "Check every key, not only yours.",
     "bitcoin__commitment_data": "Commitment data",
+    "bitcoin__compare_cosigner_keys": "Compare each cosigner's key with the device that holds it.",
     "bitcoin__confirm_locktime": "Confirm Locktime",
     "bitcoin__descriptor": "Descriptor",
     "bitcoin__create_proof_of_ownership": "Do you want to create a proof of ownership?",

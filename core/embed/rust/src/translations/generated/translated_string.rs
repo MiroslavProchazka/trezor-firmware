@@ -1516,6 +1516,8 @@ pub enum TranslatedString {
     bitcoin__descriptor = 1329,  // "Descriptor"
     bitcoin__view_descriptor = 1330,  // "View descriptor"
     bitcoin__policy = 1331,  // "Policy"
+    bitcoin__check_every_key = 1332,  // "Check every key, not only yours."
+    bitcoin__compare_cosigner_keys = 1333,  // "Compare each cosigner's key with the device that holds it."
 }
 
 impl TranslatedString {
@@ -2855,6 +2857,8 @@ impl TranslatedString {
                 "Descriptor",
                 "View descriptor",
                 "Policy",
+                "Check every key, not only yours.",
+                "Compare each cosigner's key with the device that holds it.",
             );
 
             #[cfg(all(feature = "debug", feature = "universal_fw"))]
@@ -4192,6 +4196,8 @@ impl TranslatedString {
                 17922,
                 17937,
                 17943,
+                17975,
+                18033,
             ];
 
             #[cfg(all(feature = "debug", not(feature = "universal_fw")))]
@@ -5528,6 +5534,8 @@ impl TranslatedString {
                 "Descriptor",
                 "View descriptor",
                 "Policy",
+                "Check every key, not only yours.",
+                "Compare each cosigner's key with the device that holds it.",
             );
 
             #[cfg(all(feature = "debug", not(feature = "universal_fw")))]
@@ -6865,6 +6873,8 @@ impl TranslatedString {
                 17922,
                 17937,
                 17943,
+                17975,
+                18033,
             ];
 
             #[cfg(all(not(feature = "debug"), feature = "universal_fw"))]
@@ -8201,6 +8211,8 @@ impl TranslatedString {
                 "Descriptor",
                 "View descriptor",
                 "Policy",
+                "Check every key, not only yours.",
+                "Compare each cosigner's key with the device that holds it.",
             );
 
             #[cfg(all(not(feature = "debug"), feature = "universal_fw"))]
@@ -9538,6 +9550,8 @@ impl TranslatedString {
                 17922,
                 17937,
                 17943,
+                17975,
+                18033,
             ];
 
             #[cfg(all(not(feature = "debug"), not(feature = "universal_fw")))]
@@ -10874,6 +10888,8 @@ impl TranslatedString {
                 "Descriptor",
                 "View descriptor",
                 "Policy",
+                "Check every key, not only yours.",
+                "Compare each cosigner's key with the device that holds it.",
             );
 
             #[cfg(all(not(feature = "debug"), not(feature = "universal_fw")))]
@@ -12211,6 +12227,8 @@ impl TranslatedString {
                 17922,
                 17937,
                 17943,
+                17975,
+                18033,
             ];
 
         } else if #[cfg(feature = "layout_caesar")] {
@@ -13548,6 +13566,8 @@ impl TranslatedString {
                 "Descriptor",
                 "View descriptor",
                 "Policy",
+                "Check every key, not only yours.",
+                "Compare each cosigner's key with the device that holds it.",
             );
 
             #[cfg(all(feature = "debug", feature = "universal_fw"))]
@@ -14885,6 +14905,8 @@ impl TranslatedString {
                 17181,
                 17196,
                 17202,
+                17234,
+                17292,
             ];
 
             #[cfg(all(feature = "debug", not(feature = "universal_fw")))]
@@ -16221,6 +16243,8 @@ impl TranslatedString {
                 "Descriptor",
                 "View descriptor",
                 "Policy",
+                "Check every key, not only yours.",
+                "Compare each cosigner's key with the device that holds it.",
             );
 
             #[cfg(all(feature = "debug", not(feature = "universal_fw")))]
@@ -17558,6 +17582,8 @@ impl TranslatedString {
                 17181,
                 17196,
                 17202,
+                17234,
+                17292,
             ];
 
             #[cfg(all(not(feature = "debug"), feature = "universal_fw"))]
@@ -18894,6 +18920,8 @@ impl TranslatedString {
                 "Descriptor",
                 "View descriptor",
                 "Policy",
+                "Check every key, not only yours.",
+                "Compare each cosigner's key with the device that holds it.",
             );
 
             #[cfg(all(not(feature = "debug"), feature = "universal_fw"))]
@@ -20231,6 +20259,8 @@ impl TranslatedString {
                 17181,
                 17196,
                 17202,
+                17234,
+                17292,
             ];
 
             #[cfg(all(not(feature = "debug"), not(feature = "universal_fw")))]
@@ -21567,6 +21597,8 @@ impl TranslatedString {
                 "Descriptor",
                 "View descriptor",
                 "Policy",
+                "Check every key, not only yours.",
+                "Compare each cosigner's key with the device that holds it.",
             );
 
             #[cfg(all(not(feature = "debug"), not(feature = "universal_fw")))]
@@ -22904,6 +22936,8 @@ impl TranslatedString {
                 17181,
                 17196,
                 17202,
+                17234,
+                17292,
             ];
 
         } else if #[cfg(feature = "layout_delizia")] {
@@ -24241,6 +24275,8 @@ impl TranslatedString {
                 "Descriptor",
                 "View descriptor",
                 "Policy",
+                "Check every key, not only yours.",
+                "Compare each cosigner's key with the device that holds it.",
             );
 
             #[cfg(all(feature = "debug", feature = "universal_fw"))]
@@ -25578,6 +25614,8 @@ impl TranslatedString {
                 19414,
                 19429,
                 19435,
+                19467,
+                19525,
             ];
 
             #[cfg(all(feature = "debug", not(feature = "universal_fw")))]
@@ -26914,6 +26952,8 @@ impl TranslatedString {
                 "Descriptor",
                 "View descriptor",
                 "Policy",
+                "Check every key, not only yours.",
+                "Compare each cosigner's key with the device that holds it.",
             );
 
             #[cfg(all(feature = "debug", not(feature = "universal_fw")))]
@@ -28251,6 +28291,8 @@ impl TranslatedString {
                 19414,
                 19429,
                 19435,
+                19467,
+                19525,
             ];
 
             #[cfg(all(not(feature = "debug"), feature = "universal_fw"))]
@@ -29587,6 +29629,8 @@ impl TranslatedString {
                 "Descriptor",
                 "View descriptor",
                 "Policy",
+                "Check every key, not only yours.",
+                "Compare each cosigner's key with the device that holds it.",
             );
 
             #[cfg(all(not(feature = "debug"), feature = "universal_fw"))]
@@ -30924,6 +30968,8 @@ impl TranslatedString {
                 19414,
                 19429,
                 19435,
+                19467,
+                19525,
             ];
 
             #[cfg(all(not(feature = "debug"), not(feature = "universal_fw")))]
@@ -32260,6 +32306,8 @@ impl TranslatedString {
                 "Descriptor",
                 "View descriptor",
                 "Policy",
+                "Check every key, not only yours.",
+                "Compare each cosigner's key with the device that holds it.",
             );
 
             #[cfg(all(not(feature = "debug"), not(feature = "universal_fw")))]
@@ -33597,6 +33645,8 @@ impl TranslatedString {
                 19414,
                 19429,
                 19435,
+                19467,
+                19525,
             ];
 
         } else if #[cfg(feature = "layout_eckhart")] {
@@ -34934,6 +34984,8 @@ impl TranslatedString {
                 "Descriptor",
                 "View descriptor",
                 "Policy",
+                "Check every key, not only yours.",
+                "Compare each cosigner's key with the device that holds it.",
             );
 
             #[cfg(all(feature = "debug", feature = "universal_fw"))]
@@ -36271,6 +36323,8 @@ impl TranslatedString {
                 20513,
                 20528,
                 20534,
+                20566,
+                20624,
             ];
 
             #[cfg(all(feature = "debug", not(feature = "universal_fw")))]
@@ -37607,6 +37661,8 @@ impl TranslatedString {
                 "Descriptor",
                 "View descriptor",
                 "Policy",
+                "Check every key, not only yours.",
+                "Compare each cosigner's key with the device that holds it.",
             );
 
             #[cfg(all(feature = "debug", not(feature = "universal_fw")))]
@@ -38944,6 +39000,8 @@ impl TranslatedString {
                 20513,
                 20528,
                 20534,
+                20566,
+                20624,
             ];
 
             #[cfg(all(not(feature = "debug"), feature = "universal_fw"))]
@@ -40280,6 +40338,8 @@ impl TranslatedString {
                 "Descriptor",
                 "View descriptor",
                 "Policy",
+                "Check every key, not only yours.",
+                "Compare each cosigner's key with the device that holds it.",
             );
 
             #[cfg(all(not(feature = "debug"), feature = "universal_fw"))]
@@ -41617,6 +41677,8 @@ impl TranslatedString {
                 20513,
                 20528,
                 20534,
+                20566,
+                20624,
             ];
 
             #[cfg(all(not(feature = "debug"), not(feature = "universal_fw")))]
@@ -42953,6 +43015,8 @@ impl TranslatedString {
                 "Descriptor",
                 "View descriptor",
                 "Policy",
+                "Check every key, not only yours.",
+                "Compare each cosigner's key with the device that holds it.",
             );
 
             #[cfg(all(not(feature = "debug"), not(feature = "universal_fw")))]
@@ -44290,6 +44354,8 @@ impl TranslatedString {
                 20513,
                 20528,
                 20534,
+                20566,
+                20624,
             ];
 
         }
@@ -44353,7 +44419,9 @@ impl TranslatedString {
         (Qstr::MP_QSTR_backup__type_k1n1, Self::backup__type_k1n1),
         (Qstr::MP_QSTR_backup__type_wordlist, Self::backup__type_wordlist),
         (Qstr::MP_QSTR_backup__want_to_skip, Self::backup__want_to_skip),
+        (Qstr::MP_QSTR_bitcoin__check_every_key, Self::bitcoin__check_every_key),
         (Qstr::MP_QSTR_bitcoin__commitment_data, Self::bitcoin__commitment_data),
+        (Qstr::MP_QSTR_bitcoin__compare_cosigner_keys, Self::bitcoin__compare_cosigner_keys),
         (Qstr::MP_QSTR_bitcoin__confirm_locktime, Self::bitcoin__confirm_locktime),
         (Qstr::MP_QSTR_bitcoin__create_proof_of_ownership, Self::bitcoin__create_proof_of_ownership),
         (Qstr::MP_QSTR_bitcoin__descriptor, Self::bitcoin__descriptor),
