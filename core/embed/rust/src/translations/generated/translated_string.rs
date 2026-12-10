@@ -1515,6 +1515,7 @@ pub enum TranslatedString {
     bitcoin__title_register_policy = 1328,  // "Register policy"
     bitcoin__descriptor = 1329,  // "Descriptor"
     bitcoin__view_descriptor = 1330,  // "View descriptor"
+    bitcoin__policy = 1331,  // "Policy"
 }
 
 impl TranslatedString {
@@ -2853,6 +2854,7 @@ impl TranslatedString {
                 "Register policy",
                 "Descriptor",
                 "View descriptor",
+                "Policy",
             );
 
             #[cfg(all(feature = "debug", feature = "universal_fw"))]
@@ -4189,6 +4191,7 @@ impl TranslatedString {
                 17912,
                 17922,
                 17937,
+                17943,
             ];
 
             #[cfg(all(feature = "debug", not(feature = "universal_fw")))]
@@ -5524,6 +5527,7 @@ impl TranslatedString {
                 "Register policy",
                 "Descriptor",
                 "View descriptor",
+                "Policy",
             );
 
             #[cfg(all(feature = "debug", not(feature = "universal_fw")))]
@@ -6860,6 +6864,7 @@ impl TranslatedString {
                 17912,
                 17922,
                 17937,
+                17943,
             ];
 
             #[cfg(all(not(feature = "debug"), feature = "universal_fw"))]
@@ -8195,6 +8200,7 @@ impl TranslatedString {
                 "Register policy",
                 "Descriptor",
                 "View descriptor",
+                "Policy",
             );
 
             #[cfg(all(not(feature = "debug"), feature = "universal_fw"))]
@@ -9531,6 +9537,7 @@ impl TranslatedString {
                 17912,
                 17922,
                 17937,
+                17943,
             ];
 
             #[cfg(all(not(feature = "debug"), not(feature = "universal_fw")))]
@@ -10866,6 +10873,7 @@ impl TranslatedString {
                 "Register policy",
                 "Descriptor",
                 "View descriptor",
+                "Policy",
             );
 
             #[cfg(all(not(feature = "debug"), not(feature = "universal_fw")))]
@@ -12202,6 +12210,7 @@ impl TranslatedString {
                 17912,
                 17922,
                 17937,
+                17943,
             ];
 
         } else if #[cfg(feature = "layout_caesar")] {
@@ -13538,6 +13547,7 @@ impl TranslatedString {
                 "Register policy",
                 "Descriptor",
                 "View descriptor",
+                "Policy",
             );
 
             #[cfg(all(feature = "debug", feature = "universal_fw"))]
@@ -14874,6 +14884,7 @@ impl TranslatedString {
                 17171,
                 17181,
                 17196,
+                17202,
             ];
 
             #[cfg(all(feature = "debug", not(feature = "universal_fw")))]
@@ -16209,6 +16220,7 @@ impl TranslatedString {
                 "Register policy",
                 "Descriptor",
                 "View descriptor",
+                "Policy",
             );
 
             #[cfg(all(feature = "debug", not(feature = "universal_fw")))]
@@ -17545,6 +17557,7 @@ impl TranslatedString {
                 17171,
                 17181,
                 17196,
+                17202,
             ];
 
             #[cfg(all(not(feature = "debug"), feature = "universal_fw"))]
@@ -18880,6 +18893,7 @@ impl TranslatedString {
                 "Register policy",
                 "Descriptor",
                 "View descriptor",
+                "Policy",
             );
 
             #[cfg(all(not(feature = "debug"), feature = "universal_fw"))]
@@ -20216,6 +20230,7 @@ impl TranslatedString {
                 17171,
                 17181,
                 17196,
+                17202,
             ];
 
             #[cfg(all(not(feature = "debug"), not(feature = "universal_fw")))]
@@ -21551,6 +21566,7 @@ impl TranslatedString {
                 "Register policy",
                 "Descriptor",
                 "View descriptor",
+                "Policy",
             );
 
             #[cfg(all(not(feature = "debug"), not(feature = "universal_fw")))]
@@ -22887,6 +22903,7 @@ impl TranslatedString {
                 17171,
                 17181,
                 17196,
+                17202,
             ];
 
         } else if #[cfg(feature = "layout_delizia")] {
@@ -24223,6 +24240,7 @@ impl TranslatedString {
                 "Register policy",
                 "Descriptor",
                 "View descriptor",
+                "Policy",
             );
 
             #[cfg(all(feature = "debug", feature = "universal_fw"))]
@@ -25559,6 +25577,7 @@ impl TranslatedString {
                 19404,
                 19414,
                 19429,
+                19435,
             ];
 
             #[cfg(all(feature = "debug", not(feature = "universal_fw")))]
@@ -26894,6 +26913,7 @@ impl TranslatedString {
                 "Register policy",
                 "Descriptor",
                 "View descriptor",
+                "Policy",
             );
 
             #[cfg(all(feature = "debug", not(feature = "universal_fw")))]
@@ -28230,6 +28250,7 @@ impl TranslatedString {
                 19404,
                 19414,
                 19429,
+                19435,
             ];
 
             #[cfg(all(not(feature = "debug"), feature = "universal_fw"))]
@@ -29565,6 +29586,7 @@ impl TranslatedString {
                 "Register policy",
                 "Descriptor",
                 "View descriptor",
+                "Policy",
             );
 
             #[cfg(all(not(feature = "debug"), feature = "universal_fw"))]
@@ -30901,6 +30923,7 @@ impl TranslatedString {
                 19404,
                 19414,
                 19429,
+                19435,
             ];
 
             #[cfg(all(not(feature = "debug"), not(feature = "universal_fw")))]
@@ -32236,6 +32259,7 @@ impl TranslatedString {
                 "Register policy",
                 "Descriptor",
                 "View descriptor",
+                "Policy",
             );
 
             #[cfg(all(not(feature = "debug"), not(feature = "universal_fw")))]
@@ -33572,6 +33596,7 @@ impl TranslatedString {
                 19404,
                 19414,
                 19429,
+                19435,
             ];
 
         } else if #[cfg(feature = "layout_eckhart")] {
@@ -34908,6 +34933,7 @@ impl TranslatedString {
                 "Register policy",
                 "Descriptor",
                 "View descriptor",
+                "Policy",
             );
 
             #[cfg(all(feature = "debug", feature = "universal_fw"))]
@@ -36244,6 +36270,7 @@ impl TranslatedString {
                 20503,
                 20513,
                 20528,
+                20534,
             ];
 
             #[cfg(all(feature = "debug", not(feature = "universal_fw")))]
@@ -37579,6 +37606,7 @@ impl TranslatedString {
                 "Register policy",
                 "Descriptor",
                 "View descriptor",
+                "Policy",
             );
 
             #[cfg(all(feature = "debug", not(feature = "universal_fw")))]
@@ -38915,6 +38943,7 @@ impl TranslatedString {
                 20503,
                 20513,
                 20528,
+                20534,
             ];
 
             #[cfg(all(not(feature = "debug"), feature = "universal_fw"))]
@@ -40250,6 +40279,7 @@ impl TranslatedString {
                 "Register policy",
                 "Descriptor",
                 "View descriptor",
+                "Policy",
             );
 
             #[cfg(all(not(feature = "debug"), feature = "universal_fw"))]
@@ -41586,6 +41616,7 @@ impl TranslatedString {
                 20503,
                 20513,
                 20528,
+                20534,
             ];
 
             #[cfg(all(not(feature = "debug"), not(feature = "universal_fw")))]
@@ -42921,6 +42952,7 @@ impl TranslatedString {
                 "Register policy",
                 "Descriptor",
                 "View descriptor",
+                "Policy",
             );
 
             #[cfg(all(not(feature = "debug"), not(feature = "universal_fw")))]
@@ -44257,6 +44289,7 @@ impl TranslatedString {
                 20503,
                 20513,
                 20528,
+                20534,
             ];
 
         }
@@ -44331,6 +44364,7 @@ impl TranslatedString {
         (Qstr::MP_QSTR_bitcoin__lot_of_change_outputs, Self::bitcoin__lot_of_change_outputs),
         (Qstr::MP_QSTR_bitcoin__multiple_accounts, Self::bitcoin__multiple_accounts),
         (Qstr::MP_QSTR_bitcoin__new_fee_rate, Self::bitcoin__new_fee_rate),
+        (Qstr::MP_QSTR_bitcoin__policy, Self::bitcoin__policy),
         (Qstr::MP_QSTR_bitcoin__policy_keys, Self::bitcoin__policy_keys),
         (Qstr::MP_QSTR_bitcoin__policy_name, Self::bitcoin__policy_name),
         (Qstr::MP_QSTR_bitcoin__ticket_amount, Self::bitcoin__ticket_amount),

@@ -204,6 +204,7 @@
     },
     "bitcoin__multiple_accounts": "Multiple accounts",
     "bitcoin__new_fee_rate": "New fee rate",
+    "bitcoin__policy": "Policy",
     "bitcoin__policy_keys": "Keys",
     "bitcoin__policy_name": "Policy name",
     "bitcoin__ticket_amount": "Ticket amount",

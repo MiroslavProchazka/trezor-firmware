@@ -1329,5 +1329,6 @@
   "1327": "bitcoin__policy_name",
   "1328": "bitcoin__title_register_policy",
   "1329": "bitcoin__descriptor",
-  "1330": "bitcoin__view_descriptor"
+  "1330": "bitcoin__view_descriptor",
+  "1331": "bitcoin__policy"
 }

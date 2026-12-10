@@ -67,6 +67,7 @@ class TR:
     bitcoin__lot_of_change_outputs: str = "A lot of change-outputs."
     bitcoin__multiple_accounts: str = "Multiple accounts"
     bitcoin__new_fee_rate: str = "New fee rate"
+    bitcoin__policy: str = "Policy"
     bitcoin__policy_keys: str = "Keys"
     bitcoin__policy_name: str = "Policy name"
     bitcoin__ticket_amount: str = "Ticket amount"
