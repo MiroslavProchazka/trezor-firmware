@@ -53,7 +53,7 @@ impl<Pk: FromStrKey + MiniscriptKey> Descriptor<Pk> {
     }
 
     /// Lifts descriptor into semantic policy.
-    fn lift(&self) -> Result<semantic::Policy<Pk>, Error> {
+    pub fn lift(&self) -> Result<semantic::Policy<Pk>, Error> {
         Ok(match *self {
             Descriptor::Wsh(ref wsh) => wsh.lift()?,
         })
@@ -245,6 +245,17 @@ mod tests {
         assert_eq!("@x/<1;2>/*".parse::<KeyExpr>(), Err(InvalidKeyExpr));
         assert_eq!("@0/<x;2>/*".parse::<KeyExpr>(), Err(InvalidKeyExpr));
         assert_eq!("@0/<1;x>/*".parse::<KeyExpr>(), Err(InvalidKeyExpr));
+    }
+
+    #[test]
+    fn test_lift_key_expr() {
+        // The example from the registration design: 2-of-2, decaying to 2-of-3.
+        let desc = "wsh(or_i(and_v(v:thresh(2,pkh(@0/<2;3>/*),a:pkh(@1/<2;3>/*),a:pkh(@2/<0;1>/*)),older(52596)),and_v(v:pk(@0/<0;1>/*),pk(@1/<0;1>/*))))";
+        let d = Descriptor::<KeyExpr>::parse(desc).unwrap();
+        assert_eq!(
+            d.lift().unwrap().to_string(),
+            "or(and(thresh(2,pk(@0/<2;3>/*),pk(@1/<2;3>/*),pk(@2/<0;1>/*)),older(52596)),and(pk(@0/<0;1>/*),pk(@1/<0;1>/*)))"
+        );
     }
 
     #[test]
