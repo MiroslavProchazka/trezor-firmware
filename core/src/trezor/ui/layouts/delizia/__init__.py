@@ -420,8 +420,19 @@ async def show_warning(
     subheader: str | None = None,
     button: str | None = None,
     br_code: ButtonRequestType = ButtonRequestType.Warning,
+    danger: bool = True,
 ) -> None:
+    """`danger=False` draws the less severe variant, with `content` and
+    `subheader` as one paragraph and the plain "Tap to continue" footer."""
     button = button or TR.buttons__continue  # def_arg
+    if not danger:
+        with trezorui_api.show_warning(
+            title=TR.words__important,
+            value=f"{content}\n\n{subheader}" if subheader else content,
+            button="",
+            danger=False,
+        ) as layout:
+            return await raise_if_not_confirmed(layout, br_name, br_code)
     with trezorui_api.show_warning(
         title=TR.words__important,
         value=content,
