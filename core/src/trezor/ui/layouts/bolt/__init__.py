@@ -904,14 +904,15 @@ async def confirm_properties(
     hold: bool = False,
     br_code: ButtonRequestType = ButtonRequestType.ConfirmOutput,
     verb: str | None = None,
-    info_items: (
-        Sequence[tuple[str, Sequence[StrPropertyType] | str, str | None]] | None
-    ) = None,
+    info_items: Sequence[tuple[str, str, str | None]] | None = None,
 ) -> None:
-    """`info_items` have no menu here: the info button opens one page with
-    all of them, a string content labelled by its page title (or menu label)."""
 
     assert props
+    if info_items:
+        # Should work as on the other layouts (info button opening one page),
+        # but nothing uses it on this layout and no test covers it.
+        # Whoever needs it: implement it together with a test.
+        raise NotImplementedError
 
     items = with_colon(
         (
@@ -925,31 +926,16 @@ async def confirm_properties(
     if subtitle:
         title += ": " + subtitle
 
-    main_ctx = trezorui_api.confirm_properties(
+    with trezorui_api.confirm_properties(
         title=title,
         items=items,
         hold=hold,
-        external_menu=bool(info_items),
-    )
-    if not info_items:
-        with main_ctx as layout:
-            return await raise_if_not_confirmed(
-                layout,
-                br_name,
-                br_code,
-            )
-
-    info_props: list[StrPropertyType] = []
-    for name, value, page_title in info_items:
-        if isinstance(value, str):
-            info_props.append((page_title or name, value, True))
-        else:
-            info_props.extend(value)
-    info_ctx = trezorui_api.show_info_with_cancel(
-        title=TR.words__title_information, items=with_colon(info_props)
-    )
-    with main_ctx as main_layout, info_ctx as info_layout:
-        await with_info(main_layout, info_layout, br_name, br_code)
+    ) as layout:
+        return await raise_if_not_confirmed(
+            layout,
+            br_name,
+            br_code,
+        )
 
 
 def confirm_total(

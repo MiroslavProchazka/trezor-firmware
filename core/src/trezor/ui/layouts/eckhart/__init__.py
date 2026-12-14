@@ -908,9 +908,7 @@ async def confirm_properties(
     hold: bool = False,
     br_code: ButtonRequestType = ButtonRequestType.ConfirmOutput,
     verb: str | None = None,
-    info_items: (
-        Sequence[tuple[str, Sequence[StrPropertyType] | str, str | None]] | None
-    ) = None,
+    info_items: Sequence[tuple[str, str, str | None]] | None = None,
 ) -> None:
     """`info_items` are menu entries: (menu label, content, page title)."""
 
@@ -920,11 +918,11 @@ async def confirm_properties(
     menu_items = []
     for name, value, page_title in info_items or ():
         page_title = page_title or name
-        if isinstance(value, str):
-            # A property labelled with the page title is drawn in plain
-            # monospace without the label; a bare string would be chunked.
-            value = [(page_title, value, True)]
-        menu_items.append(create_info_menu_leaf(name, value, page_title))
+        # A property labelled with the page title is drawn in plain monospace
+        # without the label; a bare string would be chunked like an address.
+        menu_items.append(
+            create_info_menu_leaf(name, [(page_title, value, True)], page_title)
+        )
     menu_items.append(cancel_leaf(TR.buttons__cancel))
     menu = Menu(menu_items)
 

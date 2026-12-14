@@ -962,14 +962,15 @@ async def confirm_properties(
     hold: bool = False,
     br_code: ButtonRequestType = ButtonRequestType.ConfirmOutput,
     verb: str | None = None,
-    info_items: (
-        Sequence[tuple[str, Sequence[StrPropertyType] | str, str | None]] | None
-    ) = None,
+    info_items: Sequence[tuple[str, str, str | None]] | None = None,
 ) -> None:
-    """`info_items` are menu entries: (menu label, content, page title).
-    The page title is not used: the menu label is the page's title here."""
 
     assert props
+    if info_items:
+        # Should work as on the other layouts (one menu entry per item),
+        # but nothing uses it on this layout and no test covers it.
+        # Whoever needs it: implement it together with a test.
+        raise NotImplementedError
     from ..properties import with_colon
 
     items = with_colon(
@@ -989,21 +990,12 @@ async def confirm_properties(
         items=items,
         hold=hold,
         verb=verb,
-        external_menu=bool(info_items),
     ) as layout:
-        if not info_items:
-            return await raise_if_not_confirmed(
-                layout,
-                br_name,
-                br_code,
-            )
-
-        from trezor.ui.layouts.menu import confirm_with_menu
-
-        menu = _menu_with_cancel(
-            create_info_menu_leaf(name, value) for name, value, _ in info_items
+        return await raise_if_not_confirmed(
+            layout,
+            br_name,
+            br_code,
         )
-        return await confirm_with_menu(layout, menu, br_name, br_code)
 
 
 async def confirm_value(
