@@ -1337,5 +1337,6 @@
   "1335": "bitcoin__title_key_template",
   "1336": "bitcoin__key_compare_with_cosigner",
   "1337": "bitcoin__key_matches_this_trezor",
-  "1338": "bitcoin__hold_to_register"
+  "1338": "bitcoin__hold_to_register",
+  "1339": "bitcoin__policy_registered"
 }

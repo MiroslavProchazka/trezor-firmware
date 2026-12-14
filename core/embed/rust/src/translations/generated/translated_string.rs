@@ -1523,6 +1523,7 @@ pub enum TranslatedString {
     bitcoin__key_compare_with_cosigner = 1336,  // "Compare with the cosigner."
     bitcoin__key_matches_this_trezor = 1337,  // "Matches this Trezor."
     bitcoin__hold_to_register = 1338,  // "Hold to register"
+    bitcoin__policy_registered = 1339,  // "Policy registered."
 }
 
 impl TranslatedString {
@@ -2869,6 +2870,7 @@ impl TranslatedString {
                 "Compare with the cosigner.",
                 "Matches this Trezor.",
                 "Hold to register",
+                "Policy registered.",
             );
 
             #[cfg(all(feature = "debug", feature = "universal_fw"))]
@@ -4213,6 +4215,7 @@ impl TranslatedString {
                 18077,
                 18097,
                 18113,
+                18131,
             ];
 
             #[cfg(all(feature = "debug", not(feature = "universal_fw")))]
@@ -5556,6 +5559,7 @@ impl TranslatedString {
                 "Compare with the cosigner.",
                 "Matches this Trezor.",
                 "Hold to register",
+                "Policy registered.",
             );
 
             #[cfg(all(feature = "debug", not(feature = "universal_fw")))]
@@ -6900,6 +6904,7 @@ impl TranslatedString {
                 18077,
                 18097,
                 18113,
+                18131,
             ];
 
             #[cfg(all(not(feature = "debug"), feature = "universal_fw"))]
@@ -8243,6 +8248,7 @@ impl TranslatedString {
                 "Compare with the cosigner.",
                 "Matches this Trezor.",
                 "Hold to register",
+                "Policy registered.",
             );
 
             #[cfg(all(not(feature = "debug"), feature = "universal_fw"))]
@@ -9587,6 +9593,7 @@ impl TranslatedString {
                 18077,
                 18097,
                 18113,
+                18131,
             ];
 
             #[cfg(all(not(feature = "debug"), not(feature = "universal_fw")))]
@@ -10930,6 +10937,7 @@ impl TranslatedString {
                 "Compare with the cosigner.",
                 "Matches this Trezor.",
                 "Hold to register",
+                "Policy registered.",
             );
 
             #[cfg(all(not(feature = "debug"), not(feature = "universal_fw")))]
@@ -12274,6 +12282,7 @@ impl TranslatedString {
                 18077,
                 18097,
                 18113,
+                18131,
             ];
 
         } else if #[cfg(feature = "layout_caesar")] {
@@ -13618,6 +13627,7 @@ impl TranslatedString {
                 "Compare with the cosigner.",
                 "Matches this Trezor.",
                 "Hold to register",
+                "Policy registered.",
             );
 
             #[cfg(all(feature = "debug", feature = "universal_fw"))]
@@ -14962,6 +14972,7 @@ impl TranslatedString {
                 17336,
                 17356,
                 17372,
+                17390,
             ];
 
             #[cfg(all(feature = "debug", not(feature = "universal_fw")))]
@@ -16305,6 +16316,7 @@ impl TranslatedString {
                 "Compare with the cosigner.",
                 "Matches this Trezor.",
                 "Hold to register",
+                "Policy registered.",
             );
 
             #[cfg(all(feature = "debug", not(feature = "universal_fw")))]
@@ -17649,6 +17661,7 @@ impl TranslatedString {
                 17336,
                 17356,
                 17372,
+                17390,
             ];
 
             #[cfg(all(not(feature = "debug"), feature = "universal_fw"))]
@@ -18992,6 +19005,7 @@ impl TranslatedString {
                 "Compare with the cosigner.",
                 "Matches this Trezor.",
                 "Hold to register",
+                "Policy registered.",
             );
 
             #[cfg(all(not(feature = "debug"), feature = "universal_fw"))]
@@ -20336,6 +20350,7 @@ impl TranslatedString {
                 17336,
                 17356,
                 17372,
+                17390,
             ];
 
             #[cfg(all(not(feature = "debug"), not(feature = "universal_fw")))]
@@ -21679,6 +21694,7 @@ impl TranslatedString {
                 "Compare with the cosigner.",
                 "Matches this Trezor.",
                 "Hold to register",
+                "Policy registered.",
             );
 
             #[cfg(all(not(feature = "debug"), not(feature = "universal_fw")))]
@@ -23023,6 +23039,7 @@ impl TranslatedString {
                 17336,
                 17356,
                 17372,
+                17390,
             ];
 
         } else if #[cfg(feature = "layout_delizia")] {
@@ -24367,6 +24384,7 @@ impl TranslatedString {
                 "Compare with the cosigner.",
                 "Matches this Trezor.",
                 "Hold to register",
+                "Policy registered.",
             );
 
             #[cfg(all(feature = "debug", feature = "universal_fw"))]
@@ -25711,6 +25729,7 @@ impl TranslatedString {
                 19569,
                 19589,
                 19605,
+                19623,
             ];
 
             #[cfg(all(feature = "debug", not(feature = "universal_fw")))]
@@ -27054,6 +27073,7 @@ impl TranslatedString {
                 "Compare with the cosigner.",
                 "Matches this Trezor.",
                 "Hold to register",
+                "Policy registered.",
             );
 
             #[cfg(all(feature = "debug", not(feature = "universal_fw")))]
@@ -28398,6 +28418,7 @@ impl TranslatedString {
                 19569,
                 19589,
                 19605,
+                19623,
             ];
 
             #[cfg(all(not(feature = "debug"), feature = "universal_fw"))]
@@ -29741,6 +29762,7 @@ impl TranslatedString {
                 "Compare with the cosigner.",
                 "Matches this Trezor.",
                 "Hold to register",
+                "Policy registered.",
             );
 
             #[cfg(all(not(feature = "debug"), feature = "universal_fw"))]
@@ -31085,6 +31107,7 @@ impl TranslatedString {
                 19569,
                 19589,
                 19605,
+                19623,
             ];
 
             #[cfg(all(not(feature = "debug"), not(feature = "universal_fw")))]
@@ -32428,6 +32451,7 @@ impl TranslatedString {
                 "Compare with the cosigner.",
                 "Matches this Trezor.",
                 "Hold to register",
+                "Policy registered.",
             );
 
             #[cfg(all(not(feature = "debug"), not(feature = "universal_fw")))]
@@ -33772,6 +33796,7 @@ impl TranslatedString {
                 19569,
                 19589,
                 19605,
+                19623,
             ];
 
         } else if #[cfg(feature = "layout_eckhart")] {
@@ -35116,6 +35141,7 @@ impl TranslatedString {
                 "Compare with the cosigner.",
                 "Matches this Trezor.",
                 "Hold to register",
+                "Policy registered.",
             );
 
             #[cfg(all(feature = "debug", feature = "universal_fw"))]
@@ -36460,6 +36486,7 @@ impl TranslatedString {
                 20668,
                 20688,
                 20704,
+                20722,
             ];
 
             #[cfg(all(feature = "debug", not(feature = "universal_fw")))]
@@ -37803,6 +37830,7 @@ impl TranslatedString {
                 "Compare with the cosigner.",
                 "Matches this Trezor.",
                 "Hold to register",
+                "Policy registered.",
             );
 
             #[cfg(all(feature = "debug", not(feature = "universal_fw")))]
@@ -39147,6 +39175,7 @@ impl TranslatedString {
                 20668,
                 20688,
                 20704,
+                20722,
             ];
 
             #[cfg(all(not(feature = "debug"), feature = "universal_fw"))]
@@ -40490,6 +40519,7 @@ impl TranslatedString {
                 "Compare with the cosigner.",
                 "Matches this Trezor.",
                 "Hold to register",
+                "Policy registered.",
             );
 
             #[cfg(all(not(feature = "debug"), feature = "universal_fw"))]
@@ -41834,6 +41864,7 @@ impl TranslatedString {
                 20668,
                 20688,
                 20704,
+                20722,
             ];
 
             #[cfg(all(not(feature = "debug"), not(feature = "universal_fw")))]
@@ -43177,6 +43208,7 @@ impl TranslatedString {
                 "Compare with the cosigner.",
                 "Matches this Trezor.",
                 "Hold to register",
+                "Policy registered.",
             );
 
             #[cfg(all(not(feature = "debug"), not(feature = "universal_fw")))]
@@ -44521,6 +44553,7 @@ impl TranslatedString {
                 20668,
                 20688,
                 20704,
+                20722,
             ];
 
         }
@@ -44604,6 +44637,7 @@ impl TranslatedString {
         (Qstr::MP_QSTR_bitcoin__policy, Self::bitcoin__policy),
         (Qstr::MP_QSTR_bitcoin__policy_keys, Self::bitcoin__policy_keys),
         (Qstr::MP_QSTR_bitcoin__policy_name, Self::bitcoin__policy_name),
+        (Qstr::MP_QSTR_bitcoin__policy_registered, Self::bitcoin__policy_registered),
         (Qstr::MP_QSTR_bitcoin__ticket_amount, Self::bitcoin__ticket_amount),
         (Qstr::MP_QSTR_bitcoin__title_confirm_details, Self::bitcoin__title_confirm_details),
         (Qstr::MP_QSTR_bitcoin__title_finalize_transaction, Self::bitcoin__title_finalize_transaction),

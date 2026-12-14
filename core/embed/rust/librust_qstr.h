@@ -203,6 +203,7 @@ static void _librust_qstrs(void) {
   MP_QSTR_bitcoin__policy;
   MP_QSTR_bitcoin__policy_keys;
   MP_QSTR_bitcoin__policy_name;
+  MP_QSTR_bitcoin__policy_registered;
   MP_QSTR_bitcoin__ticket_amount;
   MP_QSTR_bitcoin__title_confirm_details;
   MP_QSTR_bitcoin__title_finalize_transaction;
