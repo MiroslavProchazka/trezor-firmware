@@ -52,6 +52,7 @@ typedef struct {
   image_header hdr;       // copy of the received firmware header
   size_t headers_offset;  // offset of the code within the first block
                           // (vhdr.hdrlen + IMAGE_HEADER_SIZE)
+  uint32_t image_size;    // image size declared by the host
 #ifdef USE_SECMON_VERIFICATION
   size_t secmon_code_offset;  // offset of the secmon code in the current block
   size_t secmon_code_size;    // size of the secmon code
@@ -178,6 +179,15 @@ static upload_status_t fw_on_headers(image_upload_handler_t *base,
     send_msg_failure(iface, FailureType_Failure_ProcessError,
                      "Invalid firmware signature");
     return UPLOAD_ERR_INVALID_IMAGE_HEADER_SIG;
+  }
+
+  // The declared size must cover the whole signed image, otherwise the
+  // upload would end before all the code is written
+  if (self->image_size <
+      vhdr.hdrlen + IMAGE_HEADER_SIZE + received_hdr->codelen) {
+    send_msg_failure(iface, FailureType_Failure_ProcessError,
+                     "Wrong firmware size");
+    return UPLOAD_ERR_INVALID_CHUNK_SIZE;
   }
 
   if (sectrue != check_firmware_min_version(received_hdr->monotonic)) {
@@ -458,6 +468,8 @@ workflow_result_t workflow_firmware_update(protob_io_t *iface) {
     return WF_ERROR;
   }
 
+  uint32_t image_size = msg.has_length ? msg.length : 0;
+
   fw_upload_handler_t handler = {
       .base =
           {
@@ -469,8 +481,8 @@ workflow_result_t workflow_firmware_update(protob_io_t *iface) {
               .on_chunk = fw_on_chunk,
               .on_finish = fw_on_finish,
           },
+      .image_size = image_size,
   };
 
-  return run_image_upload(iface, &handler.base,
-                          msg.has_length ? msg.length : 0);
+  return run_image_upload(iface, &handler.base, image_size);
 }
