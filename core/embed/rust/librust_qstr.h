@@ -190,6 +190,8 @@ static void _librust_qstrs(void) {
   MP_QSTR_bitcoin__create_proof_of_ownership;
   MP_QSTR_bitcoin__descriptor;
   MP_QSTR_bitcoin__high_mining_fee_template;
+  MP_QSTR_bitcoin__key_compare_with_cosigner;
+  MP_QSTR_bitcoin__key_matches_this_trezor;
   MP_QSTR_bitcoin__key_origin;
   MP_QSTR_bitcoin__locktime_no_effect;
   MP_QSTR_bitcoin__locktime_set_to;

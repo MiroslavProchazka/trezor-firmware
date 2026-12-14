@@ -1334,5 +1334,7 @@
   "1332": "bitcoin__check_every_key",
   "1333": "bitcoin__compare_cosigner_keys",
   "1334": "bitcoin__key_origin",
-  "1335": "bitcoin__title_key_template"
+  "1335": "bitcoin__title_key_template",
+  "1336": "bitcoin__key_compare_with_cosigner",
+  "1337": "bitcoin__key_matches_this_trezor"
 }
