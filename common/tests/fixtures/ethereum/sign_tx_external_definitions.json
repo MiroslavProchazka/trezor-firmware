@@ -1285,26 +1285,6 @@
             }
         },
         {
-            "name": "swell_swell_approve",
-            "parameters": {
-                "comment": "supported | https://etherscan.io/tx/0x96f7974a853ec2abf76469a7deb58fcbff6726b70e6a3c9b3cbdb2128bb90d20",
-                "data": "095ea7b3000000000000000000000000ccc88a9d1b4ed6b0eaba998850414b24f1c315be00000000000000000000000000000000000000000000000001640adf843daea3",
-                "path": "m/44'/60'/0'/0/0",
-                "to_address": "0xFAe103DC9cf190eD75350761e95403b7b8aFa6c0",
-                "chain_id": 1,
-                "nonce": "0x0",
-                "gas_price": "0x1ceee36e",
-                "gas_limit": "0x13f32",
-                "tx_type": null,
-                "value": "0x0"
-            },
-            "result": {
-                "sig_v": 38,
-                "sig_r": "769f3c7adbf436fbcc188d76b76b4938aeeff620149918d908ead4a780ba662a",
-                "sig_s": "14d0b44f3763597bc1d6120ca27f157ee3ae4d211e11f981bf529b4e14ea5072"
-            }
-        },
-        {
             "name": "swissborg_NttManager_transfer",
             "parameters": {
                 "comment": "supported | https://etherscan.io/tx/0x3c2376babb658f851403fdd24a515f268e794ac6c552db1b03baece98f144665",
