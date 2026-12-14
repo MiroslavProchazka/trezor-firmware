@@ -304,6 +304,7 @@ def test_get_address_chunkify_details(session: Session, parameters, result):
         assert address == result["address"]
 
 
+@pytest.mark.models("legacy", reason="Core is covered by unit tests")
 @pytest.mark.parametrize("request_type", ("get_address_show", "get_address", "sign_tx"))
 def test_slip25_locked_with_safety_checks_disabled(session: Session, request_type: str):
     # A SLIP-25 path is rejected at every safety check level.
