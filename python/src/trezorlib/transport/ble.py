@@ -222,6 +222,35 @@ class PeripheralDisconnected(Exception):
     pass
 
 
+async def _detach(client: BleakClient) -> None:
+    """Drop this program's hold on a link without disconnecting the device.
+
+    bleak has no public call for this. Its BlueZ client runs a monitor task
+    that sends Disconnect when it is cancelled, which asyncio.run() does to
+    every pending task at exit, so the monitor is ended normally here. Then
+    the device watcher is removed and the client's own D-Bus connection is
+    closed. Other backends have none of these and leave the link to the OS.
+    """
+    backend: t.Any = getattr(client, "_backend", None)
+
+    monitor_event = getattr(backend, "_disconnect_monitor_event", None)
+    if isinstance(monitor_event, asyncio.Event):
+        monitor_event.set()
+        backend._disconnect_monitor_event = None
+        # let the monitor task see the event and finish
+        await asyncio.sleep(0)
+
+    cleanup_all: t.Callable[[], None] | None = getattr(backend, "_cleanup_all", None)
+    if cleanup_all is not None:
+        cleanup_all()
+
+    release_bus: t.Callable[[], t.Awaitable[None]] | None = getattr(
+        backend, "_release_bus", None
+    )
+    if release_bus is not None:
+        await release_bus()
+
+
 class BleAsync:
     class Shutdown(Exception):
         pass
@@ -400,6 +429,7 @@ class BleAsync:
                 # including the one that holds it; only stop our notifications
                 # and leave the device connected.
                 await periph.client.stop_notify(TREZOR_CHARACTERISTIC_TX)
+                await _detach(periph.client)
                 LOG.info(f"Released {periph.address}, left connected")
             else:
                 await periph.client.disconnect()
