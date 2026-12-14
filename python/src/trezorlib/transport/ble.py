@@ -20,6 +20,7 @@ import asyncio
 import atexit
 import logging
 import multiprocessing
+import os
 import sys
 import time
 import typing as t
@@ -53,6 +54,12 @@ TREZOR_CHARACTERISTIC_RX = "8c000002-a59b-4d58-a9ad-073df69fa1b1"
 TREZOR_CHARACTERISTIC_TX = "8c000003-a59b-4d58-a9ad-073df69fa1b1"
 
 SCAN_INTERVAL_SECONDS = 5
+
+# Leave the link up when the process exits, so the next command attaches to it
+# instead of scanning and connecting again. TREZOR_BLE_KEEP_CONNECTED=0
+# disconnects at exit. While the link is up the Trezor does not advertise, so
+# no other host (Suite, a phone) can connect to it.
+KEEP_CONNECTED = os.environ.get("TREZOR_BLE_KEEP_CONNECTED", "1") != "0"
 CONNECT_TIMEOUT_SECONDS = 20
 SHUTDOWN_TIMEOUT_SECONDS = 10
 # A single GATT write; a stalled one must not block the caller forever.
@@ -108,7 +115,12 @@ class BleTransport(Transport):
         # cache the scan results for a while to avoid scanning twice
         since_cached = time.monotonic() - cls._cached_last
         if since_cached > CACHE_SCAN_SECONDS:
-            cls._cached_devices = cls.ble_proxy().scan()
+            # A Trezor the system is already connected to is found at once;
+            # scan only when there is none.
+            devices = cls.ble_proxy().connected()
+            if not devices:
+                devices = cls.ble_proxy().scan()
+            cls._cached_devices = devices
             cls._cached_last = time.monotonic()
         return [BleTransport(device[0]) for device in cls._cached_devices]
 
@@ -326,11 +338,7 @@ class BleAsync:
 
         # A device the system is already connected to (another program holds
         # the link) does not advertise, so the scan cannot see it.
-        for dev in await self._connected_devices():
-            if dev.address in self.devices:
-                continue
-            LOG.debug(f"scan: {dev.address}: {dev.name} connected to the system")
-            self.devices[dev.address] = Peripheral(dev, attached=True)
+        await self._add_connected_devices()
 
         self.did_scan = True
         return [
@@ -338,6 +346,22 @@ class BleAsync:
             for periph in self.devices.values()
             if periph.device.name is not None
         ]
+
+    # Trezors the system is already connected to, without scanning
+    async def connected(self) -> list[tuple[str, str]]:
+        await self._add_connected_devices()
+        return [
+            (periph.address, periph.device.name)
+            for periph in self.devices.values()
+            if periph.attached and periph.device.name is not None
+        ]
+
+    async def _add_connected_devices(self) -> None:
+        for dev in await self._connected_devices():
+            if dev.address in self.devices:
+                continue
+            LOG.debug(f"scan: {dev.address}: {dev.name} connected to the system")
+            self.devices[dev.address] = Peripheral(dev, attached=True)
 
     async def _connected_devices(self) -> list[BLEDevice]:
         try:
@@ -348,10 +372,11 @@ class BleAsync:
             return []
 
     async def connect(self, address: str) -> None:
-        if not self.did_scan:
-            await self.scan()
-
         periph = self.devices.get(address)
+        if not periph and not self.did_scan:
+            await self.scan()
+            periph = self.devices.get(address)
+
         if not periph:
             raise RuntimeError(f"Device not found: {address}")
 
@@ -424,7 +449,7 @@ class BleAsync:
             return
 
         try:
-            if periph.attached:
+            if periph.attached or KEEP_CONNECTED:
                 # BlueZ's Disconnect drops the link for every program using it,
                 # including the one that holds it; only stop our notifications
                 # and leave the device connected.

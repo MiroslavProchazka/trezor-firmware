@@ -1,0 +1,1 @@
+BLE transport leaves the connection open at exit so the next command reuses it without scanning; set TREZOR_BLE_KEEP_CONNECTED=0 to disconnect.
