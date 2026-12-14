@@ -36,7 +36,7 @@ if t.TYPE_CHECKING:
     from ..models import TrezorModel
 
 try:
-    from bleak import BleakClient, BleakScanner
+    from bleak import BleakAdapter, BleakClient, BleakScanner
     from bleak.backends.characteristic import BleakGATTCharacteristic
     from bleak.backends.device import BLEDevice
     from bleak.backends.scanner import AdvertisementData
@@ -205,9 +205,13 @@ class BleProxy:
 @dataclass
 class Peripheral:
     device: BLEDevice
-    adv_data: AdvertisementData
+    # None for a device found connected to the system rather than by scanning
+    adv_data: AdvertisementData | None = None
     client: BleakClient | None = None
     queue: asyncio.Queue | None = None
+    # Found already connected to the system: another program holds the link,
+    # so at exit it is released, not disconnected.
+    attached: bool = False
 
     @property
     def address(self) -> str:
@@ -290,12 +294,29 @@ class BleAsync:
                 self.devices[address].adv_data = adv_data
             else:
                 self.devices[address] = Peripheral(dev, adv_data)
+
+        # A device the system is already connected to (another program holds
+        # the link) does not advertise, so the scan cannot see it.
+        for dev in await self._connected_devices():
+            if dev.address in self.devices:
+                continue
+            LOG.debug(f"scan: {dev.address}: {dev.name} connected to the system")
+            self.devices[dev.address] = Peripheral(dev, attached=True)
+
         self.did_scan = True
         return [
             (periph.address, periph.device.name)
             for periph in self.devices.values()
             if periph.device.name is not None
         ]
+
+    async def _connected_devices(self) -> list[BLEDevice]:
+        try:
+            adapter = await BleakAdapter.get()
+            return await adapter.get_connected_devices([TREZOR_SERVICE_UUID])
+        except (NotImplementedError, BleakError) as e:
+            LOG.debug(f"cannot list devices connected to the system: {e}")
+            return []
 
     async def connect(self, address: str) -> None:
         if not self.did_scan:
@@ -374,8 +395,15 @@ class BleAsync:
             return
 
         try:
-            await periph.client.disconnect()
-            LOG.info(f"Disconnected from {periph.address}")
+            if periph.attached:
+                # BlueZ's Disconnect drops the link for every program using it,
+                # including the one that holds it; only stop our notifications
+                # and leave the device connected.
+                await periph.client.stop_notify(TREZOR_CHARACTERISTIC_TX)
+                LOG.info(f"Released {periph.address}, left connected")
+            else:
+                await periph.client.disconnect()
+                LOG.info(f"Disconnected from {periph.address}")
         except EOFError:
             LOG.debug(f"EOF when disconnecting from {periph.address}")
         except Exception:
