@@ -190,6 +190,7 @@ static void _librust_qstrs(void) {
   MP_QSTR_bitcoin__create_proof_of_ownership;
   MP_QSTR_bitcoin__descriptor;
   MP_QSTR_bitcoin__high_mining_fee_template;
+  MP_QSTR_bitcoin__key_origin;
   MP_QSTR_bitcoin__locktime_no_effect;
   MP_QSTR_bitcoin__locktime_set_to;
   MP_QSTR_bitcoin__locktime_set_to_blockheight;
@@ -203,6 +204,7 @@ static void _librust_qstrs(void) {
   MP_QSTR_bitcoin__title_confirm_details;
   MP_QSTR_bitcoin__title_finalize_transaction;
   MP_QSTR_bitcoin__title_high_mining_fee;
+  MP_QSTR_bitcoin__title_key_template;
   MP_QSTR_bitcoin__title_meld_transaction;
   MP_QSTR_bitcoin__title_modify_amount;
   MP_QSTR_bitcoin__title_payjoin;
