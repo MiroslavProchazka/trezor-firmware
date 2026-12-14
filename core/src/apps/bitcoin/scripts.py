@@ -140,11 +140,10 @@ def write_bip143_script_code_prefixed(
     registered_policies: Sequence[RegisteredPolicy] = (),
 ) -> None:
     if utils.USE_MINISCRIPT and (redeem := txi.miniscript) is not None:
-        if txi.script_type != InputScriptType.SPENDWITNESS:
-            raise DataError("Unsupported input script type for miniscript")
-
-        # TODO: make sure txi.address_n matches one of the xpubs
         policy = registered_policies[redeem.policy_index]
+        if txi.script_type != policy.script_type:
+            raise DataError("Miniscript script_type mismatch")
+
         script = policy.script_wsh(redeem.derivation)
         write_compact_size(w, len(script))
         w.extend(script)

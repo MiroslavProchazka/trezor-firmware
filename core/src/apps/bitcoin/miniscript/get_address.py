@@ -1,9 +1,10 @@
 from micropython import const
 from typing import TYPE_CHECKING
 
+from apps.common.paths import validate_path
 from apps.ward import WardApp, with_ward
 
-from ..keychain import with_keychain
+from ..keychain import validate_path_against_script_type, with_keychain
 from ..miniscript import derive_node
 
 if TYPE_CHECKING:
@@ -29,18 +30,26 @@ async def get_address(
     from trezor import TR
     from trezor.messages import Address
     from trezor.ui.layouts import show_address
-    from trezor.wire import DataError
 
     from . import load_policy
 
     registered = await load_policy(coin, msg.policy, ward)  # must be registered
+    derivation = msg.derivation
 
-    # Own derivation paths were checked during registration using index=0.
-    # TODO: should we use `validate_path()` here as well?
-    if 0 <= msg.derivation.index <= _MAX_DERIVATION_INDEX:
-        address = registered.address_wsh(msg.derivation)
-    else:
-        raise DataError("Invalid derivation index")
+    for path in registered.own_paths(derivation):
+        await validate_path(
+            keychain,
+            path,
+            validate_path_against_script_type(
+                coin,
+                msg=None,
+                address_n=path,
+                script_type=registered.script_type,
+                miniscript=True,
+            ),
+        )
+
+    address = registered.address_wsh(derivation)
 
     xpubs = [
         derive_node(key).serialize_public(coin.xpub_magic)

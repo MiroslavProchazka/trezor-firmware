@@ -119,14 +119,16 @@ class TestMiniscript(TestCaseWithSeed):
         name: str = "name",
         coin: CoinInfo | None = None,
     ) -> miniscript.RegisteredPolicy:
-        """Emulate registration process."""
+        """Emulate registration process (without storage)."""
 
         if isinstance(keys, int):
             keys = self.derive_keys(keys)
         policy = MiniscriptPolicy(descriptor=descriptor, keys=keys, own_index=own_index)
         if coin is None:
             coin = self.coin
-        info = miniscript.validate_policy(self.keychain, coin, policy, name)
+        info = await_result(
+            miniscript.validate_policy(self.keychain, coin, policy, name)
+        )
         return miniscript.RegisteredPolicy(policy, info, coin)
 
     def test_valid(self):

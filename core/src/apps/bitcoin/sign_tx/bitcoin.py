@@ -109,6 +109,7 @@ class Bitcoin:
         keychain: Keychain,
         coin: CoinInfo,
         approver: approvers.Approver | None,
+        registered_policies: Sequence[RegisteredPolicy] = (),
     ) -> None:
         from trezor.messages import (
             TxRequest,
@@ -127,7 +128,7 @@ class Bitcoin:
         if approver is not None:
             self.approver = approver
         else:
-            self.approver = approvers.BasicApprover(tx, coin)
+            self.approver = approvers.BasicApprover(tx, coin, registered_policies)
 
         # set of indices of inputs which are segwit
         self.segwit: set[int] = set()
@@ -168,7 +169,7 @@ class Bitcoin:
         self.payment_req_index: int | None = None
 
         if utils.USE_MINISCRIPT:
-            self.registered_policies: list[RegisteredPolicy] = []
+            self.registered_policies = registered_policies
 
     def create_hash_writer(self) -> HashWriter:
         return HashWriter(sha256())
@@ -962,7 +963,9 @@ class Bitcoin:
 
         if utils.USE_MINISCRIPT and (redeem := txi.miniscript) is not None:
             policy = self.registered_policies[redeem.policy_index]
-            # TODO: verify txi.address_n matches
+            if txi.address_n not in policy.own_paths(redeem.derivation):
+                raise DataError("Derivation path mismatch")
+
             address = policy.address_wsh(redeem.derivation)
         else:
             if node is None:
@@ -978,12 +981,7 @@ class Bitcoin:
             assert txo.op_return_data is not None  # checked in _sanitize_tx_output
             return scripts.output_script_paytoopreturn(txo.op_return_data)
 
-        if utils.USE_MINISCRIPT and (redeem := txo.miniscript) is not None:
-            if txo.address_n:
-                raise DataError("Unexpected address_n for Miniscript")
-            policy = self.registered_policies[redeem.policy_index]
-            txo.address = policy.address_wsh(redeem.derivation)
-        elif txo.address_n:
+        if txo.address_n:
             # change output
             try:
                 input_script_type = common.CHANGE_OUTPUT_TO_INPUT_SCRIPT_TYPES[
@@ -995,6 +993,15 @@ class Bitcoin:
             txo.address = addresses.get_address(
                 input_script_type, self.coin, node, txo.multisig
             )
+        elif utils.USE_MINISCRIPT and (redeem := txo.miniscript) is not None:
+            # Miniscript change output
+            assert not txo.address_n  # checked in _sanitize_tx_output
+            policy = self.registered_policies[redeem.policy_index]
+
+            for path in policy.own_paths(redeem.derivation):
+                self.keychain.verify_path(path)
+
+            txo.address = policy.address_wsh(redeem.derivation)
 
         assert txo.address is not None  # checked in _sanitize_tx_output
 
