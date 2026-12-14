@@ -63,6 +63,7 @@ class TR:
     bitcoin__create_proof_of_ownership: str = "Do you want to create a proof of ownership?"
     bitcoin__descriptor: str = "Descriptor"
     bitcoin__high_mining_fee_template: str = "The mining fee of\n{0}\nis unexpectedly high."
+    bitcoin__hold_to_register: str = "Hold to register"
     bitcoin__key_compare_with_cosigner: str = "Compare with the cosigner."
     bitcoin__key_matches_this_trezor: str = "Matches this Trezor."
     bitcoin__key_origin: str = "Key origin"
