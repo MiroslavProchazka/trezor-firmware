@@ -183,6 +183,8 @@ fi
 
 TAG="$1"
 COMMIT_HASH="$(git rev-parse "$TAG^{commit}")"
+# Output directories are suffixed with the short commit hash.
+COMMIT_SHORT="${COMMIT_HASH:0:8}"
 PRODUCTION=${PRODUCTION:-1}
 
 if which wget > /dev/null ; then
@@ -361,6 +363,7 @@ for TREZOR_MODEL in ${MODELS[@]}; do
     DIRSUFFIX=${DIRSUFFIX/0/}
     DIRSUFFIX=${DIRSUFFIX_OVERRIDE:-$DIRSUFFIX}
     DIRSUFFIX="-${TREZOR_MODEL}${DIRSUFFIX}"
+    OUTDIR="build/core${DIRSUFFIX}-${COMMIT_SHORT}"
 
     MAKE_TARGETS=""
     for TARGET in ${CORE_TARGETS[@]}; do
@@ -390,7 +393,6 @@ for TREZOR_MODEL in ${MODELS[@]}; do
       set -e -o pipefail
       cd /reproducible-build/trezor-firmware/core
       $GIT_CLEAN_REPO
-      rm -rf /build/*
       uv run make clean vendor $MAKE_TARGETS QUIET_MODE=1
       for binary in build/artifacts/$TREZOR_MODEL/*.bin; do
         uv run ../tools/check-insecure-prng.py --absent "\$binary"
@@ -428,14 +430,14 @@ EOF
     echo
 
     # create the bind mount source, otherwise docker creates it owned by root
-    mkdir -p "build/core$DIRSUFFIX"
+    mkdir -p "$OUTDIR"
 
     $DOCKER run \
       "${DOCKER_PLATFORM_ARGS[@]}" \
       --network=host \
       --rm \
       -v "$DIR:/local" \
-      -v "$DIR/build/core$DIRSUFFIX":/build:z \
+      -v "$DIR/$OUTDIR":/build:z \
       --env BITCOIN_ONLY="$BITCOIN_ONLY" \
       --env TREZOR_MODEL="$TREZOR_MODEL" \
       --env PRODUCTION="$PRODUCTION" \
@@ -546,14 +548,15 @@ EOF
   echo ">>> DOCKER RUN nrf PRODUCTION=$PRODUCTION"
   echo
 
-  mkdir -p build/nrf
+  NRF_OUTDIR="build/nrf-${COMMIT_SHORT}"
+  mkdir -p "$NRF_OUTDIR"
 
   $DOCKER run \
     "${DOCKER_PLATFORM_ARGS[@]}" \
     --network=host \
     --rm \
     -v "$DIR:/local" \
-    -v "$DIR/build/nrf":/build:z \
+    -v "$DIR/$NRF_OUTDIR":/build:z \
     --env PRODUCTION="$PRODUCTION" \
     --env ZEPHYR_TOOLCHAIN_VARIANT="gnuarmemb" \
     --init \
@@ -569,6 +572,7 @@ if echo "${MODELS[@]}" | grep -q T1B1 && echo "${CORE_TARGETS[@]}" | grep -qw fi
     DIRSUFFIX=${BITCOIN_ONLY/1/-bitcoinonly}
     DIRSUFFIX=${DIRSUFFIX/0/}
     DIRSUFFIX="-T1B1${DIRSUFFIX}"
+    OUTDIR="build/legacy${DIRSUFFIX}-${COMMIT_SHORT}"
 
     SCRIPT_NAME=".build_legacy_$BITCOIN_ONLY.sh"
     cat <<EOF > "build/$SCRIPT_NAME"
@@ -601,14 +605,14 @@ EOF
     echo ">>> DOCKER RUN legacy BITCOIN_ONLY=$BITCOIN_ONLY PRODUCTION=$PRODUCTION"
     echo
 
-    mkdir -p "build/legacy$DIRSUFFIX"
+    mkdir -p "$OUTDIR"
 
     $DOCKER run \
       "${DOCKER_PLATFORM_ARGS[@]}" \
       --network=host \
       --rm \
       -v "$DIR:/local" \
-      -v "$DIR/build/legacy$DIRSUFFIX":/build:z \
+      -v "$DIR/$OUTDIR":/build:z \
       --env BITCOIN_ONLY="$BITCOIN_ONLY" \
       --env PRODUCTION="$PRODUCTION" \
       --init \
@@ -664,7 +668,7 @@ fi
 # nRF fingerprints (if built) use a plain sha256 of the whole binary and are not
 # part of the labeled fingerprints file.
 if [ "$OPT_BUILD_NRF" -eq 1 ]; then
-  NRF_BUILD_DIR=build/nrf
+  NRF_BUILD_DIR="build/nrf-${COMMIT_SHORT}"
   if [ -d "$NRF_BUILD_DIR" ]; then
     echo
     echo "nRF fingerprints:"
